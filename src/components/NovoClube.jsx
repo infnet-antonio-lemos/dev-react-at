@@ -1,12 +1,19 @@
 import { useState } from 'react';
 
-function NovoClube() {
+function NovoClube({ onAdicionar }) {
   const [nome, setNome] = useState('');
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    if (!nome.trim()) return;
+    onAdicionar({ id: `clb-${Date.now()}`, nome: nome.trim() });
+    setNome('');
+  }
 
   return (
     <div>
       <h2>Adicionar Novo Clube</h2>
-      <form>
+      <form onSubmit={handleSubmit}>
         <label htmlFor="nome">Nome do Clube:</label>
         <input
           id="nome"
