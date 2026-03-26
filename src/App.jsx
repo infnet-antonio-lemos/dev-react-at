@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import './App.css';
 import ClubeLista from './pages/ClubeLista';
 import NovoClube from './components/NovoClube';
+import DetalhesClube from './pages/DetalhesClube';
 
 function App() {
   const [clubes, setClubes] = useState([]);
@@ -25,6 +26,7 @@ function App() {
     <Routes>
       <Route index element={<ClubeLista clubes={clubes} excluirClube={excluirClube} />} />
       <Route path="/adicionar" element={<NovoClube onAdicionar={adicionarClube} />} />
+      <Route path="/clube/:id" element={<DetalhesClube clubes={clubes} />} />
     </Routes>
   );
 }

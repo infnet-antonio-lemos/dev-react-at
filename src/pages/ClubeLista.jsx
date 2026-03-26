@@ -15,7 +15,7 @@ function ClubeLista({ clubes, excluirClube }) {
       <ul>
         {clubes.map((clube) => (
           <li key={clube.id}>
-            {clube.nome}
+            <NavLink to={`/clube/${clube.id}`} style={navStyle}>{clube.nome}</NavLink>
             <button onClick={() => excluirClube(clube.id)}>Excluir</button>
           </li>
         ))}
