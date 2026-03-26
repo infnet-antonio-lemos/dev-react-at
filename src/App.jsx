@@ -18,7 +18,7 @@ function App() {
   }
 
   function excluirClube(id) {
-    // implementado na Tarefa 8
+    setClubes((prev) => prev.filter((c) => c.id !== id));
   }
 
   return (
