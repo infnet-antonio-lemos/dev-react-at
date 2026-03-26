@@ -1,10 +1,17 @@
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+
+const navStyle = ({ isActive }) =>
+  isActive ? { fontWeight: 'bold', textDecoration: 'underline' } : {};
 
 function ClubeLista({ clubes, excluirClube }) {
   return (
     <div>
       <h1>Clubes de Leitura</h1>
-      <Link to="/adicionar">Adicionar Novo Clube</Link>
+      <nav>
+        <NavLink to="/" end style={navStyle}>Lista</NavLink>
+        {' | '}
+        <NavLink to="/adicionar" style={navStyle}>Adicionar Novo Clube</NavLink>
+      </nav>
       <ul>
         {clubes.map((clube) => (
           <li key={clube.id}>

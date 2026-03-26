@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
+
+const navStyle = ({ isActive }) =>
+  isActive ? { fontWeight: 'bold', textDecoration: 'underline' } : {};
 
 function NovoClube({ onAdicionar }) {
   const [nome, setNome] = useState('');
@@ -14,7 +17,11 @@ function NovoClube({ onAdicionar }) {
   return (
     <div>
       <h2>Adicionar Novo Clube</h2>
-      <Link to="/">← Voltar para lista</Link>
+      <nav>
+        <NavLink to="/" end style={navStyle}>Lista</NavLink>
+        {' | '}
+        <NavLink to="/adicionar" style={navStyle}>Adicionar Novo Clube</NavLink>
+      </nav>
       <form onSubmit={handleSubmit}>
         <label htmlFor="nome">Nome do Clube:</label>
         <input
