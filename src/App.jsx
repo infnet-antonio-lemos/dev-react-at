@@ -17,9 +17,13 @@ function App() {
     setClubes((prev) => [...prev, novoClube]);
   }
 
+  function excluirClube(id) {
+    // implementado na Tarefa 8
+  }
+
   return (
     <Routes>
-      <Route index element={<ClubeLista clubes={clubes} />} />
+      <Route index element={<ClubeLista clubes={clubes} excluirClube={excluirClube} />} />
       <Route path="/adicionar" element={<NovoClube onAdicionar={adicionarClube} />} />
     </Routes>
   );
