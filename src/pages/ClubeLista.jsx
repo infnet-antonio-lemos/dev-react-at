@@ -1,9 +1,20 @@
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import ConfirmModal from '../components/ConfirmModal';
 
 const navStyle = ({ isActive }) =>
   isActive ? { fontWeight: 'bold', textDecoration: 'underline' } : {};
 
 function ClubeLista({ clubes, excluirClube }) {
+  const [confirmId, setConfirmId] = useState(null);
+
+  const handleExcluir = (id) => () => setConfirmId(id);
+
+  function handleConfirm() {
+    excluirClube(confirmId);
+    setConfirmId(null);
+  }
+
   return (
     <div>
       <h1>Clubes de Leitura</h1>
@@ -16,10 +27,16 @@ function ClubeLista({ clubes, excluirClube }) {
         {clubes.map((clube) => (
           <li key={clube.id}>
             <NavLink to={`/clube/${clube.id}`} style={navStyle}>{clube.nome}</NavLink>
-            <button onClick={() => excluirClube(clube.id)}>Excluir</button>
+            <button onClick={handleExcluir(clube.id)}>Excluir</button>
           </li>
         ))}
       </ul>
+      <ConfirmModal
+        isOpen={confirmId !== null}
+        mensagem="Tem certeza que deseja excluir este clube?"
+        onConfirm={handleConfirm}
+        onCancel={() => setConfirmId(null)}
+      />
     </div>
   );
 }
