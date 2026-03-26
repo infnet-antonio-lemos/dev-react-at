@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function NovoClube({ onAdicionar }) {
   const [nome, setNome] = useState('');
@@ -13,6 +14,7 @@ function NovoClube({ onAdicionar }) {
   return (
     <div>
       <h2>Adicionar Novo Clube</h2>
+      <Link to="/">← Voltar para lista</Link>
       <form onSubmit={handleSubmit}>
         <label htmlFor="nome">Nome do Clube:</label>
         <input
