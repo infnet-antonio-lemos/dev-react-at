@@ -4,6 +4,7 @@ import './App.css';
 import ClubeLista from './pages/ClubeLista';
 import NovoClube from './components/NovoClube';
 import DetalhesClube from './pages/DetalhesClube';
+import SessoesClube from './pages/SessoesClube';
 
 function clubesReducer(state, action) {
   switch (action.type) {
@@ -40,7 +41,9 @@ function App() {
     <Routes>
       <Route index element={<ClubeLista clubes={clubes} excluirClube={excluirClube} />} />
       <Route path="/adicionar" element={<NovoClube onAdicionar={adicionarClube} />} />
-      <Route path="/clube/:id" element={<DetalhesClube clubes={clubes} />} />
+      <Route path="/clube/:id" element={<DetalhesClube clubes={clubes} />}>
+        <Route path="sessoes" element={<SessoesClube />} />
+      </Route>
     </Routes>
   );
 }

@@ -1,4 +1,4 @@
-import { useParams, NavLink } from 'react-router-dom';
+import { useParams, NavLink, Outlet } from 'react-router-dom';
 import clube01 from '../../arquivos_auxiliares/clube01.json';
 import clube02 from '../../arquivos_auxiliares/clube02.json';
 
@@ -50,6 +50,8 @@ function DetalhesClube({ clubes }) {
           <li><strong>Data de Criação:</strong> {new Date(clube.dataCriacao).toLocaleDateString('pt-BR')}</li>
         )}
       </ul>
+      <NavLink to={`/clube/${clube.id}/sessoes`} style={navStyle}>Ver Sessões</NavLink>
+      <Outlet />
     </div>
   );
 }
