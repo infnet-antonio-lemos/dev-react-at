@@ -6,12 +6,17 @@ const navStyle = ({ isActive }) =>
 
 function NovoClube({ onAdicionar }) {
   const [nome, setNome] = useState('');
+  const [touched, setTouched] = useState(false);
+
+  const isValid = nome.trim().length >= 3;
+  const showError = touched && !isValid;
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (!nome.trim()) return;
+    if (!isValid) return;
     onAdicionar({ id: `clb-${Date.now()}`, nome: nome.trim() });
     setNome('');
+    setTouched(false);
   }
 
   return (
@@ -29,9 +34,13 @@ function NovoClube({ onAdicionar }) {
           type="text"
           value={nome}
           onChange={(e) => setNome(e.target.value)}
+          onBlur={() => setTouched(true)}
           placeholder="Digite o nome do clube"
         />
-        <button type="submit">Adicionar</button>
+        {showError && (
+          <span className="error">O nome deve ter pelo menos 3 caracteres.</span>
+        )}
+        <button type="submit" disabled={!isValid}>Adicionar</button>
       </form>
     </div>
   );
