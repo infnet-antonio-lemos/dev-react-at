@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import ConfirmModal from '../components/ConfirmModal';
+import { useClubes } from '../context/ClubesContext';
 
 const navStyle = ({ isActive }) =>
   isActive ? { fontWeight: 'bold', textDecoration: 'underline' } : {};
 
-function ClubeLista({ clubes, excluirClube }) {
+function ClubeLista() {
+  const { clubes, excluirClube } = useClubes();
   const [confirmId, setConfirmId] = useState(null);
 
   const handleExcluir = (id) => () => setConfirmId(id);

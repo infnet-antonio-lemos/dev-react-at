@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { useClubes } from '../context/ClubesContext';
 
 const navStyle = ({ isActive }) =>
   isActive ? { fontWeight: 'bold', textDecoration: 'underline' } : {};
 
-function NovoClube({ onAdicionar }) {
+function NovoClube() {
+  const { adicionarClube } = useClubes();
   const [nome, setNome] = useState('');
   const [touched, setTouched] = useState(false);
 
@@ -14,7 +16,7 @@ function NovoClube({ onAdicionar }) {
   function handleSubmit(e) {
     e.preventDefault();
     if (!isValid) return;
-    onAdicionar({ id: `clb-${Date.now()}`, nome: nome.trim() });
+    adicionarClube({ id: `clb-${Date.now()}`, nome: nome.trim() });
     setNome('');
     setTouched(false);
   }

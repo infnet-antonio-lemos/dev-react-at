@@ -1,5 +1,6 @@
 import { useRef, useLayoutEffect, useState } from 'react';
 import { useParams, NavLink, Outlet } from 'react-router-dom';
+import { useClubes } from '../context/ClubesContext';
 import clube01 from '../../arquivos_auxiliares/clube01.json';
 import clube02 from '../../arquivos_auxiliares/clube02.json';
 
@@ -8,8 +9,9 @@ const detalhados = [clube01, clube02];
 const navStyle = ({ isActive }) =>
   isActive ? { fontWeight: 'bold', textDecoration: 'underline' } : {};
 
-function DetalhesClube({ clubes }) {
+function DetalhesClube() {
   const { id } = useParams();
+  const { clubes } = useClubes();
   const [expandido, setExpandido] = useState(false);
   const [alturaDescricao, setAlturaDescricao] = useState(0);
   const descricaoRef = useRef(null);
