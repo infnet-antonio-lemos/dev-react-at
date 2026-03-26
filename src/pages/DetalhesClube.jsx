@@ -1,3 +1,4 @@
+import { useRef, useLayoutEffect, useState } from 'react';
 import { useParams, NavLink, Outlet } from 'react-router-dom';
 import clube01 from '../../arquivos_auxiliares/clube01.json';
 import clube02 from '../../arquivos_auxiliares/clube02.json';
@@ -9,6 +10,15 @@ const navStyle = ({ isActive }) =>
 
 function DetalhesClube({ clubes }) {
   const { id } = useParams();
+  const [expandido, setExpandido] = useState(false);
+  const [alturaDescricao, setAlturaDescricao] = useState(0);
+  const descricaoRef = useRef(null);
+
+  useLayoutEffect(() => {
+    if (descricaoRef.current) {
+      setAlturaDescricao(descricaoRef.current.scrollHeight);
+    }
+  }, [id]);
 
   const detalhado = detalhados.find((c) => c.id === id);
   const basico = clubes.find((c) => c.id === id);
@@ -31,7 +41,23 @@ function DetalhesClube({ clubes }) {
         <NavLink to="/adicionar" style={navStyle}>Adicionar Novo Clube</NavLink>
       </nav>
       <h2>{clube.nome}</h2>
-      {clube.descricao && <p>{clube.descricao}</p>}
+      {clube.descricao && (
+        <div>
+          <div
+            ref={descricaoRef}
+            style={{
+              overflow: 'hidden',
+              maxHeight: expandido ? alturaDescricao : 48,
+              transition: 'max-height 0.3s ease',
+            }}
+          >
+            <p>{clube.descricao}</p>
+          </div>
+          <button onClick={() => setExpandido((v) => !v)}>
+            {expandido ? 'Mostrar menos ▲' : 'Mostrar mais ▼'}
+          </button>
+        </div>
+      )}
       <ul>
         <li><strong>Categoria:</strong> {clube.categoria}</li>
         <li><strong>Status:</strong> {clube.status}</li>
