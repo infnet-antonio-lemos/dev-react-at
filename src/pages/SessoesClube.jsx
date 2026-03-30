@@ -1,15 +1,22 @@
+import { useState, useEffect } from 'react';
 import { useParams, NavLink } from 'react-router-dom';
-import clube01 from '../../arquivos_auxiliares/clube01.json';
-import clube02 from '../../arquivos_auxiliares/clube02.json';
-
-const detalhados = [clube01, clube02];
 
 const navStyle = ({ isActive }) =>
   isActive ? { fontWeight: 'bold', textDecoration: 'underline' } : {};
 
 function SessoesClube() {
   const { id } = useParams();
-  const clube = detalhados.find((c) => c.id === id);
+  const [clube, setClube] = useState(null);
+
+  useEffect(() => {
+    const arquivos = { 'clb-001': 'clube01', 'clb-002': 'clube02' };
+    const arquivo = arquivos[id];
+    if (!arquivo) { setClube(null); return; }
+    fetch(`/${arquivo}.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setClube(data))
+      .catch(() => setClube(null));
+  }, [id]);
 
   if (!clube) {
     return (

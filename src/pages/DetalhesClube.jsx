@@ -1,10 +1,6 @@
-import { useRef, useLayoutEffect, useState } from 'react';
+import { useRef, useLayoutEffect, useState, useEffect } from 'react';
 import { useParams, NavLink, Outlet } from 'react-router-dom';
 import { useClubes } from '../context/ClubesContext';
-import clube01 from '../../arquivos_auxiliares/clube01.json';
-import clube02 from '../../arquivos_auxiliares/clube02.json';
-
-const detalhados = [clube01, clube02];
 
 const navStyle = ({ isActive }) =>
   isActive ? { fontWeight: 'bold', textDecoration: 'underline' } : {};
@@ -14,7 +10,18 @@ function DetalhesClube() {
   const { clubes } = useClubes();
   const [expandido, setExpandido] = useState(false);
   const [alturaDescricao, setAlturaDescricao] = useState(0);
+  const [detalhado, setDetalhado] = useState(null);
   const descricaoRef = useRef(null);
+
+  useEffect(() => {
+    const arquivos = { 'clb-001': 'clube01', 'clb-002': 'clube02' };
+    const arquivo = arquivos[id];
+    if (!arquivo) { setDetalhado(null); return; }
+    fetch(`/${arquivo}.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setDetalhado(data))
+      .catch(() => setDetalhado(null));
+  }, [id]);
 
   useLayoutEffect(() => {
     if (descricaoRef.current) {
@@ -22,7 +29,6 @@ function DetalhesClube() {
     }
   }, [id]);
 
-  const detalhado = detalhados.find((c) => c.id === id);
   const basico = clubes.find((c) => c.id === id);
   const clube = detalhado || basico;
 
